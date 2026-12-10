@@ -27,6 +27,9 @@ add_library(tetris_core
     src/core/Board.cpp
     src/core/Tetromino.cpp
     src/core/TetrominoFactory.cpp
+    src/core/GameState.cpp
+    src/core/ScoreManager.cpp
+    src/core/LevelManager.cpp
 )
 
 target_include_directories(tetris_core
