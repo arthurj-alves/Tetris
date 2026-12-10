@@ -20,6 +20,20 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# =========================
+# Core library
+# =========================
+add_library(tetris_core
+    src/core/Board.cpp
+    src/core/Tetromino.cpp
+    src/core/TetrominoFactory.cpp
+)
+
+target_include_directories(tetris_core
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
 
 # =========================
 # Build options
