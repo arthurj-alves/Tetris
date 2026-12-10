@@ -1,0 +1,42 @@
+# Build directories
+build/
+cmake-build-*/
+Debug/
+Release/
+out/
+temp/
+vcpkg_installed/
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.cmake
+CMakeUserPresets.json
+CMakePresets.json.user
+
+# Visual Studio
+*.sln
+*.vcxproj*
+.vs/
+
+# Visual Studio Code
+.vscode/
+
+# CLion / IDEs
+.idea/
+
+# Binaries
+*.exe
+*.dll
+*.lib
+*.pdb
+*.obj
+*.o
+*.a
+
+# Misc
+*.log
+*.tmp
+*.swp
+*.DS_Store
