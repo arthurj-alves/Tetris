@@ -46,8 +46,8 @@ cmake --build build
 
 ## Authors
 
-* **Gustavo Loiola**
-* **Felipe Biasuz**
+* **Arthur Jorge**
+* **Nicolas Lombardi**
 
 ---
 
