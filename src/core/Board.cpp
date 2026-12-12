@@ -4,14 +4,15 @@
 namespace tetris::core {
 
 Board::Board(int rows, int cols)
-    : rows_{rows}
-    , cols_{cols}
-    , grid_(rows * cols, CellState::Empty)
-    , typeGrid_(rows * cols, std::nullopt)
 {
     if (rows <= 0 || cols <= 0) {
         throw std::invalid_argument("Board dimensions must be positive");
     }
+
+    rows_ = rows;
+    cols_ = cols;
+    grid_.assign(rows * cols, CellState::Empty);
+    typeGrid_.assign(rows * cols, std::nullopt);
 }
 
 CellState Board::cell(int row, int col) const {

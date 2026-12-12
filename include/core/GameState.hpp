@@ -29,6 +29,8 @@ public:
     GameStatus status() const noexcept { return status_; }
 
     // Control API for the controller / input layer
+    // start(): begins a new game at the starting level. Does nothing while
+    // Running or Paused (use resume() to continue, reset() to restart).
     void start();
     void pause();
     void resume();
@@ -49,7 +51,8 @@ public:
 
     int gravityIntervalMs() const noexcept;
 
-    // number of times a piece has been locked (since last reset).
+    // number of times a piece has been locked in the current game
+    // (zeroed by start() and reset(), together with the level).
     std::uint64_t lockedPieces() const noexcept { return lockedPieces_; }
 private:
     Board board_;
@@ -61,6 +64,9 @@ private:
     std::optional<Tetromino> nextTetromino_;
 
     GameStatus status_{GameStatus::NotStarted};
+
+    // Level a new game starts at (after reset() or after a game over).
+    int startingLevel_;
 
     // monotonic counter of locked tetrominoes.
     std::uint64_t lockedPieces_{0};

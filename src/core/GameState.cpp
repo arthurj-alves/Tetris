@@ -1,5 +1,7 @@
 #include "core/GameState.hpp"
 #include "core/LevelManager.hpp"
+#include <algorithm>
+
 namespace tetris::core {
 
 GameState::GameState(int rows, int cols, int startingLevel)
@@ -10,15 +12,19 @@ GameState::GameState(int rows, int cols, int startingLevel)
     , activeTetromino_{}
     , nextTetromino_{}
     , status_{GameStatus::NotStarted}
+    , startingLevel_{std::max(startingLevel, 0)}
 {
 }
 
 void GameState::start() {
-    if (status_ == GameStatus::Running) return;
+    // While paused, start() must not restart the game: use resume() or reset()
+    if (status_ == GameStatus::Running || status_ == GameStatus::Paused) return;
 
+    // New game (first one, after reset() or after a game over)
     scoreManager_.reset();
-    levelManager_.reset(levelManager_.level()); // keep current starting level
+    levelManager_.reset(startingLevel_);
     board_ = Board(board_.rows(), board_.cols()); // reset grid
+    lockedPieces_ = 0;
 
     activeTetromino_.reset();
     nextTetromino_.reset();
@@ -44,7 +50,7 @@ void GameState::resume() {
 
 void GameState::reset() {
     scoreManager_.reset();
-    levelManager_.reset(0);
+    levelManager_.reset(startingLevel_);
     board_ = Board(board_.rows(), board_.cols());
     activeTetromino_.reset();
     nextTetromino_.reset();

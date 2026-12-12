@@ -1,11 +1,14 @@
 #include "core/ScoreManager.hpp"
+#include <algorithm>
 
 namespace tetris::core {
 
 void ScoreManager::addLinesCleared(int lines, int level) {
     if (lines <= 0) return;
 
-    const int l = level + 1; // formula uses (level + 1)
+    // A negative level would make (level + 1) <= 0, and the negative result
+    // would wrap around when cast to uint64_t. Treat it as level 0.
+    const int l = std::max(level, 0) + 1; // formula uses (level + 1)
     int base = 0;
     switch (lines) {
         case 1: base = 40;   break;

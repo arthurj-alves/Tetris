@@ -4,7 +4,7 @@
 namespace tetris::core {
 
 LevelManager::LevelManager(int startingLevel)
-    : level_{startingLevel}
+    : level_{std::max(startingLevel, 0)}
     , totalLinesCleared_{0}
 {
 }
@@ -22,7 +22,7 @@ void LevelManager::onLinesCleared(int lines) {
 }
 
 void LevelManager::reset(int startingLevel) {
-    level_ = startingLevel;
+    level_ = std::max(startingLevel, 0);
     totalLinesCleared_ = 0;
 }
 
