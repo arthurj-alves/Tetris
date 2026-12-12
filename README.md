@@ -85,9 +85,7 @@ The `gui` preset (`cmake --preset gui`) builds the SDL2 + ImGui game once the GU
 Everything under `build/` is generated and can be deleted safely.
 
 ```bash
-cmake --build --preset tests --target clean   # remove compiled files, keep the configuration
-cmake --build --preset tests --clean-first    # clean and rebuild in one step
-rm -rf build                                  # full reset, including the CMake cache
+rm -rf build
 ```
 
 Use `rm -rf build` when CMake reports a strange path or a stale setting, then configure again.
