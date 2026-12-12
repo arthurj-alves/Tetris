@@ -1,5 +1,8 @@
 set(TEST_SOURCES
     test_scoring_and_lines.cpp
+    test_score_manager.cpp
+    test_level_manager.cpp
+    test_game_state.cpp
 )
 
 add_executable(tetris_tests
