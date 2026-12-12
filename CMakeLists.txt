@@ -37,9 +37,24 @@ target_include_directories(tetris_core
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-
 # =========================
-# Build options
+# SDL2 + ImGui GUI executable
 # =========================
 option(BUILD_SDL_GUI "Build SDL2 + ImGui GUI executable" ON)
+
+# =========================
+# Tests (Catch2)
+# =========================
+FetchContent_Declare(
+    Catch2
+    GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+    GIT_TAG        v3.11.0
+)
+
 option(BUILD_TESTS "Build unit tests" ON)
+
+if(BUILD_TESTS)
+    enable_testing()
+    FetchContent_MakeAvailable(Catch2)
+    add_subdirectory(tests)
+endif()
