@@ -3,6 +3,7 @@ set(TEST_SOURCES
     test_score_manager.cpp
     test_level_manager.cpp
     test_game_state.cpp
+    test_gameplay_core.cpp
 )
 
 add_executable(tetris_tests
